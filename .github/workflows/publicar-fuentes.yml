@@ -1,0 +1,24 @@
+name: Publicar fuentes del laboratorio
+on:
+  push:
+    paths:
+      - SistemaMedico-fuentes.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Extraer proyecto completo
+        run: unzip -o SistemaMedico-fuentes.zip
+      - name: Guardar fuentes y evidencias en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m "Publicar proyecto MAUI completo y evidencias del grupo 4"
+            git push
+          fi
